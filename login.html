@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login &amp; Register | Capacity Connect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Simple Top Navbar (Links unlock after login) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="login.html">
+                <i class="bi bi-cloud-sun-fill text-info me-2"></i>Capacity Connect
+            </a>
+            <span class="navbar-text text-light small">
+                Digital Capacity Building Portal
+            </span>
+        </div>
+    </nav>
+
+    <!-- Login / Register Section -->
+    <section class="py-5 bg-light border-bottom">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-7 col-lg-5">
+                    <div class="card shadow border-0">
+                        <div class="card-body p-4">
+                            <div class="text-center mb-3">
+                                <i class="bi bi-person-circle fs-1 text-primary"></i>
+                                <h3 class="fw-bold mt-2 mb-1">Welcome to Capacity Connect</h3>
+                                <p class="text-muted small mb-0">Please login or register to access courses, assessments, and your dashboard.</p>
+                            </div>
+
+                            <!-- Login / Register Tabs -->
+                            <ul class="nav nav-pills nav-justified mb-3" id="authTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="login-tab" data-bs-toggle="pill" data-bs-target="#loginPane" type="button">
+                                        Login
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="register-tab" data-bs-toggle="pill" data-bs-target="#registerPane" type="button">
+                                        Register
+                                    </button>
+                                </li>
+                            </ul>
+
+                            <!-- Alert message placeholder -->
+                            <div id="loginAlert" class="alert d-none" role="alert"></div>
+
+                            <div class="tab-content">
+                                <!-- LOGIN FORM -->
+                                <div class="tab-pane fade show active" id="loginPane">
+                                    <form id="loginForm">
+                                        <div class="mb-3">
+                                            <label for="userNameInput" class="form-label fw-semibold">Full Name</label>
+                                            <input type="text" class="form-control" id="userNameInput" placeholder="e.g. Hari Bhaskaran" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="userEmailInput" class="form-label fw-semibold">Email Address</label>
+                                            <input type="email" class="form-control" id="userEmailInput" placeholder="name@example.com" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="userRoleSelect" class="form-label fw-semibold">Login As</label>
+                                            <select class="form-select" id="userRoleSelect" required>
+                                                <option value="Trainee">Trainee / Learner</option>
+                                                <option value="Trainer">Trainer / Instructor</option>
+                                                <option value="Admin">Administrator</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label for="userPassInput" class="form-label fw-semibold">Password</label>
+                                            <input type="password" class="form-control" id="userPassInput" placeholder="Enter your password" required>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
+                                            Login to Portal
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <!-- REGISTER FORM -->
+                                <div class="tab-pane fade" id="registerPane">
+                                    <form id="registerForm">
+                                        <div class="mb-3">
+                                            <label for="regNameInput" class="form-label fw-semibold">Full Name</label>
+                                            <input type="text" class="form-control" id="regNameInput" placeholder="Enter your full name" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="regEmailInput" class="form-label fw-semibold">Email Address</label>
+                                            <input type="email" class="form-control" id="regEmailInput" placeholder="name@example.com" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="regDeptInput" class="form-label fw-semibold">Department / Organization</label>
+                                            <input type="text" class="form-control" id="regDeptInput" placeholder="e.g. Weather Forecasting / Hydrology" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="regRoleSelect" class="form-label fw-semibold">Register As</label>
+                                            <select class="form-select" id="regRoleSelect" required>
+                                                <option value="Trainee">Trainee / Learner</option>
+                                                <option value="Trainer">Trainer / Instructor</option>
+                                                <option value="Admin">Administrator</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="mb-4">
+                                            <label for="regPassInput" class="form-label fw-semibold">Create Password</label>
+                                            <input type="password" class="form-control" id="regPassInput" placeholder="Create a password" required>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-success w-100 py-2 fw-semibold">
+                                            Create Account &amp; Enter
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Website Overview Section (Below Login/Register) -->
+    <section class="py-5">
+        <div class="container">
+            <div class="text-center mb-5">
+                <span class="badge bg-primary mb-2">Smart Education • MoES / IMD</span>
+                <h2 class="fw-bold">What is Capacity Connect?</h2>
+                <p class="text-muted mx-auto" style="max-width: 720px;">
+                    <strong>Capacity Connect</strong> is a digital capacity-building and learning management portal
+                    designed to streamline organizational training, track skill gaps, and certify learners
+                    through a simple three-step workflow: <strong>Learn → Assess → Certify</strong>.
+                </p>
+            </div>
+
+            <!-- Key Features -->
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm feature-card p-3">
+                        <div class="card-body">
+                            <div class="icon-box bg-primary bg-opacity-10 text-primary">
+                                <i class="bi bi-journal-bookmark"></i>
+                            </div>
+                            <h5 class="fw-bold">1. Learn</h5>
+                            <p class="text-muted small mb-0">
+                                Browse structured courses on meteorology, radar operations, climate data analysis,
+                                and disaster management in one centralized place.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm feature-card p-3">
+                        <div class="card-body">
+                            <div class="icon-box bg-success bg-opacity-10 text-success">
+                                <i class="bi bi-check2-square"></i>
+                            </div>
+                            <h5 class="fw-bold">2. Assess</h5>
+                            <p class="text-muted small mb-0">
+                                Attempt interactive competency assessments to test your understanding
+                                and identify skill gaps automatically.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm feature-card p-3">
+                        <div class="card-body">
+                            <div class="icon-box bg-warning bg-opacity-10 text-warning">
+                                <i class="bi bi-award"></i>
+                            </div>
+                            <h5 class="fw-bold">3. Certify</h5>
+                            <p class="text-muted small mb-0">
+                                Score 60% or higher in assessments to generate a printable certificate
+                                of completion and track your progress.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Role Overview -->
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-primary">
+                        <div class="card-header bg-primary text-white fw-bold">
+                            <i class="bi bi-person-fill me-1"></i> Trainee Dashboard
+                        </div>
+                        <div class="card-body small">
+                            View your enrolled courses, update module progress, check your best quiz score, and track skill status.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-success">
+                        <div class="card-header bg-success text-white fw-bold">
+                            <i class="bi bi-easel-fill me-1"></i> Trainer Dashboard
+                        </div>
+                        <div class="card-body small">
+                            Publish new training modules to the course catalog and manage existing courses for trainees.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-dark">
+                        <div class="card-header bg-dark text-white fw-bold">
+                            <i class="bi bi-shield-lock-fill me-1"></i> Admin Dashboard
+                        </div>
+                        <div class="card-body small">
+                            Monitor organization-wide training metrics, total courses, certificates issued, and trainee skill-gap reports.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-1 fw-semibold text-white">Capacity Connect — Digital Capacity Building Portal</p>
+            <p class="small mb-0">Built with HTML, CSS, JavaScript &amp; Bootstrap 5</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

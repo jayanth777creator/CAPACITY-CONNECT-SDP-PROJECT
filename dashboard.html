@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Capacity Connect</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Auth Guard: Redirect to login page if not logged in -->
+    <script>
+        if (!localStorage.getItem("cc_user")) {
+            window.location.replace("login.html");
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="dashboard.html">
+                <i class="bi bi-cloud-sun-fill text-info me-2"></i>Capacity Connect
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link active" href="dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="courses.html">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="quiz.html">Assessments</a></li>
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0" id="navAuthArea">
+                        <a class="btn btn-primary btn-sm px-3" href="login.html">Login / Register</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Header -->
+    <section class="bg-primary text-white py-4">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center">
+            <div>
+                <h2 class="fw-bold mb-1" id="dashboardTitle">My Dashboard</h2>
+                <p class="mb-0" id="dashboardWelcome">Welcome back!</p>
+            </div>
+            <span class="badge bg-light text-primary fs-6 mt-2 mt-md-0" id="activeRoleBadge">Role</span>
+        </div>
+    </section>
+
+    <!-- Role-Specific Dashboard Content (Only logged-in role is shown) -->
+    <section class="py-4">
+        <div class="container">
+
+            <!-- 1. TRAINEE DASHBOARD (Shown only when logged in as Trainee) -->
+            <div id="traineeView" class="d-none">
+                <div class="row g-4 mb-4">
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm p-3">
+                            <h6 class="text-muted">Enrolled Courses</h6>
+                            <h3 class="fw-bold text-primary mb-0" id="statEnrolledCount">0</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm p-3">
+                            <h6 class="text-muted">Best Quiz Score</h6>
+                            <h3 class="fw-bold text-success mb-0" id="statBestScore">Not Attempted</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm p-3">
+                            <h6 class="text-muted">Skill-Gap Status</h6>
+                            <h3 class="fw-bold text-warning mb-0" id="statSkillStatus">Needs Assessment</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0">My Enrolled Courses</h5>
+                        <a href="courses.html" class="btn btn-sm btn-outline-primary">+ Browse More</a>
+                    </div>
+                    <div id="enrolledCoursesList"></div>
+                </div>
+            </div>
+
+            <!-- 2. TRAINER DASHBOARD (Shown only when logged in as Trainer) -->
+            <div id="trainerView" class="d-none">
+                <div class="row g-4">
+                    <div class="col-lg-5">
+                        <div class="card border-0 shadow-sm p-4">
+                            <h5 class="fw-bold mb-3">Add New Training Module</h5>
+                            <div id="trainerMsg" class="alert alert-success d-none"></div>
+                            <form id="addCourseForm">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Course Title</label>
+                                    <input type="text" id="newCourseTitle" class="form-control" placeholder="e.g. Satellite Cloud Analysis" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Category</label>
+                                    <select id="newCourseCategory" class="form-select">
+                                        <option value="Meteorology">Meteorology</option>
+                                        <option value="Data Science">Data Science</option>
+                                        <option value="Disaster Management">Disaster Management</option>
+                                        <option value="Instrumentation">Instrumentation</option>
+                                    </select>
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-6">
+                                        <label class="form-label fw-semibold">Duration</label>
+                                        <input type="text" id="newCourseDuration" class="form-control" placeholder="e.g. 4 Hours" required>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label fw-semibold">Level</label>
+                                        <select id="newCourseLevel" class="form-select">
+                                            <option value="Beginner">Beginner</option>
+                                            <option value="Intermediate">Intermediate</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold">Short Description</label>
+                                    <textarea id="newCourseDesc" class="form-control" rows="2" placeholder="What will trainees learn?" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-success w-100">Publish Course</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-7">
+                        <div class="card border-0 shadow-sm p-4">
+                            <h5 class="fw-bold mb-3">Published Courses</h5>
+                            <div id="trainerCoursesTable"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. ADMIN DASHBOARD (Shown only when logged in as Admin) -->
+            <div id="adminView" class="d-none">
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3 col-6">
+                        <div class="card border-0 shadow-sm p-3 text-center">
+                            <h6 class="text-muted">Total Trainees</h6>
+                            <h3 class="fw-bold text-primary mb-0">128</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card border-0 shadow-sm p-3 text-center">
+                            <h6 class="text-muted">Total Courses</h6>
+                            <h3 class="fw-bold text-success mb-0" id="adminCourseCount">6</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card border-0 shadow-sm p-3 text-center">
+                            <h6 class="text-muted">Avg. Competency</h6>
+                            <h3 class="fw-bold text-info mb-0">78%</h3>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-6">
+                        <div class="card border-0 shadow-sm p-3 text-center">
+                            <h6 class="text-muted">Certificates Issued</h6>
+                            <h3 class="fw-bold text-warning mb-0">94</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm p-4">
+                    <h5 class="fw-bold mb-3">Trainee Competency &amp; Skill-Gap Report</h5>
+                    <div class="table-responsive">
+                        <table class="table table-bordered align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Trainee Name</th>
+                                    <th>Department</th>
+                                    <th>Modules Completed</th>
+                                    <th>Assessment Score</th>
+                                    <th>Skill-Gap Level</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Ananya Rao</td>
+                                    <td>Weather Forecasting</td>
+                                    <td>5 / 6</td>
+                                    <td>88%</td>
+                                    <td><span class="badge bg-success">Low (Proficient)</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Karthik S.</td>
+                                    <td>Radar Operations</td>
+                                    <td>3 / 6</td>
+                                    <td>72%</td>
+                                    <td><span class="badge bg-warning text-dark">Moderate</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Meera Patel</td>
+                                    <td>Climate Data</td>
+                                    <td>2 / 6</td>
+                                    <td>54%</td>
+                                    <td><span class="badge bg-danger">High (Needs Training)</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-1 fw-semibold text-white">Capacity Connect — Digital Capacity Building Portal</p>
+            <p class="small mb-0">Built with HTML, CSS, JavaScript &amp; Bootstrap 5</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
